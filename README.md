@@ -12,7 +12,7 @@ The Brightloop Electronics support chatbot from [rag-example](https://github.com
 
 The bot keeps two kinds of long-term memory:
 
-- **Facts** (semantic memory), such as "Susan is a Brightloop Rewards Plus member". The model saves them during the conversation with the `save_memory` tool, and corrects them with `forget_memory`. They are found again by meaning, with the same embedding model as the RAG index.
+- **Facts** (semantic memory), such as "Susan is a Brightloop Rewards Plus member". The model saves them during the conversation with the `save_memory` tool, and corrects them with `forget_memory`. All of a customer's facts are loaded into the prompt at the start of every turn.
 - **Episodes** (episodic memory): after a conversation ends, `reflect()` asks the model for a structured summary of it: what happened, the customer's **sentiment** and any **open issue**. The newest episode is read back at the start of the next conversation, so the bot can say "last time you were frustrated about the drone; did you decide?".
 
 ## The story in the notebook
